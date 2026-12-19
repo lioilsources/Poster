@@ -28,8 +28,13 @@ for a in H:
             nw=int(h*9/19.5); x=(w-nw)//2; im=im.crop((x,0,x+nw,h))
         im=im.resize((360,780),Image.LANCZOS); shots.append(uri(im,"JPEG",quality=68,optimize=True))
     apps.append(dict(slug=a["slug"],name=a["name"],tagline=a["tagline"],cat=cat_of.get(a["slug"],"ai"),ios=a["ios"],android=a["android"],page=a["page"],icon=icon,shots=shots))
+# gifts for the Christmas sheet only: no olin.now data yet, so they stay out of the other sheets
+extra=[]
+for e in json.load(open(R/"extra.json")):
+    im=Image.open(R/"assets"/e["slug"]/"icon.png").convert("RGB"); im.thumbnail((320,512),Image.LANCZOS)
+    extra.append(dict(e,icon=uri(im,"JPEG",quality=88,optimize=True),ar=round(im.width/im.height,3),tagline="",shots=[]))
 lg=Image.open(R/"assets/logo.png").convert("RGBA"); lg.thumbnail((400,400))
-out=dict(apps=apps,cats=cats,logo=uri(lg,"PNG",optimize=True),store=[a["slug"] for a in H if a["ios"] or a["android"]],
+out=dict(apps=apps,extra=extra,cats=cats,logo=uri(lg,"PNG",optimize=True),store=[a["slug"] for a in H if a["ios"] or a["android"]],
   devIos="https://apps.apple.com/cz/developer/olin-vorechovsky/id1896437133",
   devPlay="https://play.google.com/store/apps/developer?id=Ol1n", pt="128849798")
 json.dump(out,open(pathlib.Path(__file__).parent/"data.json","w"),ensure_ascii=False,separators=(",",":"))

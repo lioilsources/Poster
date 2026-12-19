@@ -140,7 +140,7 @@ button:disabled{opacity:.5;cursor:default}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 const D = __DATA__;
-const APPS = Object.fromEntries(D.apps.map(a => [a.slug, a]));
+const APPS = Object.fromEntries([...D.apps, ...D.extra].map(a => [a.slug, a]));
 const CAT_COL = {deti:"#FF6B6B",hry:"#7B2CBF",ai:"#00A896",hudba:"#F72585",pomocnici:"#3A86FF",firmy:"#495867"};
 const THEMES = {
   tropical:{name:"Tropical Tech",bg:"#FFFBF0",ink:"#12263A",muted:"#4A5D70",accent:"#FF9F1C",card:"#FFFFFF",line:"#E6DFC8",rad:"4mm"},
@@ -160,9 +160,13 @@ const FREE = {id:uid(),kind:"text",title:"Všechno zdarma",sub:"Žádná reklama
 const XMAS = {
   cs:{lang:"Čeština",title:"Vánoční výprodej",off:"−80 %",passName:"Ol1n Pass",passOff:"−50 %",passText:"Jeden nákup.\nVšechny appky. Navždy.",ftTitle:"Rozbal si appky pod stromečkem",ftText:"Naskenuj kód a vyber si appku, ve které Pass koupíš.\nNa App Storu i Google Play.",url:"olin.now/pass"}
 };
-const PASS_APPS = ["orbitrontactics","lexify","mirrorbooth","kirian","kaceny","handwrittenstickers","webtoon","doodlebugs","poetrystream","storyteller","papanek","behanek","puff","swypekids"]; // order of Pass/catalog/apps.json
-const XMAX = 21;
-function xmasPage(){ return {id:uid(),kind:"xmas",lang:"cs",title:XMAS.cs.title,sub:"",color:"",layout:4,apps:PASS_APPS.filter(s=>APPS[s]).map(s=>ap(s))}; }
+const PASS_APPS = ["orbitrontactics","lexify","mirrorbooth","kirian","kaceny","handwrittenstickers","webtoon","doodlebugs","poetrystream","storyteller","papanek","behanek","puff","swypekids"]; // first version of the sheet, order of Pass/catalog/apps.json
+const GIFTS = ["orbitrontactics","lexify","rajon","mirrorbooth","astro","kirian",
+  "kaceny","handwrittenstickers","metropole","webtoon","mutants","doodlebugs","poetrystream",
+  "storyteller","restyler","papanek","naproti","behanek","kittens","doggiowars",
+  "chess4princesses","puff","hajanek","kniha","chemomat","fotballsimulator","swypekids"]; // back row first
+const XMAX = 28;
+function xmasPage(){ return {id:uid(),kind:"xmas",lang:"cs",title:XMAS.cs.title,sub:"",color:"",layout:4,apps:GIFTS.filter(s=>APPS[s]).map(s=>ap(s))}; }
 const xt = (p,k) => p[k] ?? (XMAS[p.lang]||XMAS.cs)[k];
 function storePage(){return {id:uid(),kind:"apps",title:"Teď v obchodech",sub:"Nainstaluj hned — App Store i Google Play",color:"",layout:6,apps:["swypekids","lexify","mirrorbooth","kirian","puff","storyteller"].filter(s=>APPS[s]).map(s=>ap(s))}}
 function catPage(c){return {id:uid(),kind:"apps",title:D.cats[c],sub:"Naskenuj a vyzkoušej",color:CAT_COL[c]||"",layout:4,apps:D.apps.filter(a=>a.cat===c).map(a=>ap(a.slug))}}
@@ -176,7 +180,11 @@ function preset(n){
     footText:"Appky dělá jeden člověk v Praze s pomocí AI. Platíš jen za rozšíření, které chceš — a vždy víš dopředu za co.",
     footUrl:"olin.now",footQr:true,footQrUrl:"",pages};
 }
-function addXmas(){ if(!S.xmas26){ S.pages.unshift(xmasPage()); S.xmas26 = 1; } }
+function addXmas(){ if(!S.xmas26){ S.pages.unshift(xmasPage()); S.xmas26 = 2; }
+  if(S.xmas26===1){ S.xmas26 = 2;             // sheet saved with the first 14 gifts: untouched list gets the new order, edited one the additions
+    for(const p of S.pages) if(p.kind==="xmas"){ const have = p.apps.map(x=>x.slug);
+      if(have.join()===PASS_APPS.join()) p.apps = GIFTS.map(s=>ap(s));
+      else GIFTS.forEach(s=>{ if(!PASS_APPS.includes(s) && !have.includes(s)) p.apps.push(ap(s)); }); } } }
 let S, cur = 0;
 try{ S = JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ S = null; }
 if(!S || !Array.isArray(S.pages)) S = preset("minimal");
@@ -217,12 +225,12 @@ function expand(){
 const svgUri = (w,h,body) => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w*8}" height="${h*8}" viewBox="0 0 ${w} ${h}">${body}</svg>`);
 const BOW = c => svgUri(20,12,`<path d="M9 8 5 12M11 8l4 4" stroke="${c[1]}" stroke-width="2" stroke-linecap="round"/><path d="M10 7C6 0 1 0 1 4s5 5 9 3ZM10 7c4-7 9-7 9-3s-5 5-9 3Z" fill="${c[0]}"/><path d="M8 6.500C6 4 4 3 3 4M12 6.500c2-2.500 4-3.500 5-2.500" stroke="${c[1]}" stroke-width=".8" fill="none"/><circle cx="10" cy="7" r="2.200" fill="${c[1]}"/>`);
 const BOWS = [["#D62839","#9E1526"],["#FFD166","#D99A1C"],["#7BD389","#3E9A55"]].map(BOW);
-function giftSlots(n){                        // three loose rows, bigger towards the front
-  const rows = n<4 ? [n] : [Math.floor(n/3), Math.floor((n+1)/3), Math.floor((n+2)/3)], out = [];
-  const R = rows.length===1 ? [[216,28]] : [[190,20],[211,23],[234,26]];
+function giftSlots(n){                        // loose rows, bigger towards the front
+  const q = n<4 ? 1 : n<22 ? 3 : 4, rows = Array.from({length:q}, (_,r)=>Math.floor((n+r)/q)), out = [];
+  const R = {1:[[216,28]],3:[[190,20],[211,23],[234,26]],4:[[181,18.5],[199,20],[218,21.5],[236,23]]}[q];
   rows.forEach((c,r) => { const sp = 182/c, s = Math.min(R[r][1], sp*.86);
     for(let k=0;k<c;k++){ const j = out.length;
-      out.push({x:14+sp*(k+.5)+[2,-2,1,-1.5][j%4], y:R[r][0]+[-2,2,0,-1,1.5][j%5], s, a:[-11,7,-5,13,-8,4,10][j%7]}); } });
+      out.push({x:14+sp*(k+.5)+(q===4?[0,-3,3,-2][r]:0)+[2,-2,1,-1.5][j%4], y:R[r][0]+[-2,2,0,-1,1.5][j%5], s, a:[-11,7,-5,13,-8,4,10][j%7]}); } });
   return out;
 }
 function xmasBg(slots){
@@ -247,8 +255,9 @@ function xmasBg(slots){
 }
 function xmasHTML(p){
   const items = (p.apps||[]).filter(it=>APPS[it.slug] && APPS[it.slug].icon).slice(0,XMAX), slots = giftSlots(items.length), T = k => esc(xt(p,k));
-  const gifts = items.map((it,i) => { const g=slots[i], bw=g.s*.62;
-    return `<div class="gift" style="left:${g.x-g.s/2}mm;top:${g.y-g.s/2}mm;width:${g.s}mm;height:${g.s}mm;transform:rotate(${g.a}deg)"><img src="${APPS[it.slug].icon}" style="left:0;top:0;width:${g.s}mm;height:${g.s}mm;border-radius:${g.s*.22}mm"><img src="${BOWS[i%3]}" style="left:${(g.s-bw)/2}mm;top:${-bw*.4}mm;width:${bw}mm;height:${bw*.6}mm"></div>`; }).join("");
+  const g0 = s => s*1.3;                       // a book stands taller than an icon
+  const gifts = items.map((it,i) => { const a=APPS[it.slug], ar=a.ar||1, h=ar<1?g0(slots[i].s):slots[i].s, w=h*ar, g={...slots[i],w,h,y:slots[i].y-(h-slots[i].s)/2}, bw=slots[i].s*.62;
+    return `<div class="gift" style="left:${g.x-w/2}mm;top:${g.y-h/2}mm;width:${w}mm;height:${h}mm;transform:rotate(${g.a}deg)"><img src="${a.icon}" style="left:0;top:0;width:${w}mm;height:${h}mm;border-radius:${ar<1?.8:g.s*.22}mm"><img src="${BOWS[i%3]}" style="left:${(w-bw)/2}mm;top:${-bw*(ar<1?.56:.4)}mm;width:${bw}mm;height:${bw*.6}mm"></div>`; }).join("");
   return {style:"padding:0;background:#0F2A1B", html:`<div class="x"><img class="bg" src="${xmasBg(slots)}"><h1>${esc(p.title)}</h1><div class="off">${T("off")}</div>
     <div class="tag"><b>${T("passName")}</b><i>${T("passOff")}</i><span>${T("passText")}</span></div>${gifts}
     <div class="ft"><b>${T("ftTitle")}</b><p>${T("ftText")}</p><u>${T("url")}</u></div><img class="qr" src="${qrUri(p.qrUrl||webUrl("pass"))}"></div>`};
@@ -347,7 +356,7 @@ function renderEditor(){
       <label>Odkaz QR (prázdné = olin.now/pass?src=místo)<input type="url" data-x="qrUrl" value="${esc(p.qrUrl||"")}"></label></div>
       <div class="panel"><h2>Dárky pod stromečkem (${p.apps.length})</h2><p class="hint">Na list se vejde ${XMAX} ikon. Pořadí jde zezadu dopředu.</p><div class="apps">` +
       p.apps.map((it,i)=>{ const a=APPS[it.slug]; return a?`<div class="ap">${a.icon?`<img src="${a.icon}" alt="">`:"<span></span>"}<span class="n">${esc(a.name)}</span><span><button class="sm" data-a="aup" data-i="${i}" title="Dozadu">↑</button> <button class="sm" data-a="adown" data-i="${i}" title="Dopředu">↓</button> <button class="sm" data-a="adel" data-i="${i}" title="Odebrat">✕</button></span></div>`:""; }).join("") +
-      `</div><select id="add-app" aria-label="Přidat appku"><option value="">Přidat appku…</option>${D.apps.filter(a=>a.icon&&!p.apps.some(x=>x.slug===a.slug)).map(a=>`<option value="${a.slug}">${esc(a.name)}</option>`).join("")}</select></div>`;
+      `</div><select id="add-app" aria-label="Přidat appku"><option value="">Přidat appku…</option>${Object.values(APPS).filter(a=>a.icon&&!p.apps.some(x=>x.slug===a.slug)).map(a=>`<option value="${a.slug}">${esc(a.name)}</option>`).join("")}</select></div>`;
   } else if(p){
     h += `<div class="panel"><h2>Obsah listu</h2>
       <label>Nadpis<input type="text" id="f-title" value="${esc(p.title)}"></label>

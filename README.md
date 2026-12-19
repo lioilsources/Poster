@@ -6,7 +6,7 @@ Barevné A4 plakáty série „Ananas&Bananas“ (appky z olin.now) k zalaminov�
 - `posters/build.py` + `poster.json` — dávkový build PDF přes Playwright.
 - `posters/harvest.py` — stáhne názvy, popisy, ikony a screenshoty z olin.now do `posters/assets/`.
 
-Vánoční list (typ „Vánoce“) bere appky z katalogu Ol1n Passu a QR vede na olin.now/pass. Nový jazyk = další blok v `XMAS` v `template.html`.
+Vánoční list (typ „Vánoce“) bere appky z katalogu Ol1n Passu a QR vede na olin.now/pass. Nový jazyk = další blok v `XMAS` v `template.html`. Appky mají jeden QR pro oba obchody přes `olin.now/go/<slug>` (generuje repo `ol1n.now`).
 
 ## Použití
 ```

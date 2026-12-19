@@ -20,7 +20,7 @@ apps=[]
 for a in H:
     d=R/"assets"/a["slug"]; icon=None; shots=[]
     if (d/"icon.png").exists():
-        im=Image.open(d/"icon.png").convert("RGBA"); im.thumbnail((128,128)); icon=uri(im,"PNG",optimize=True)
+        im=Image.open(d/"icon.png").convert("RGBA"); im.thumbnail((320,320)); icon=uri(im,"PNG",optimize=True)
     for f in a["shots"][:10]:
         im=Image.open(d/f).convert("RGB"); w,h=im.size; th=int(w*19.5/9)
         if h>=th: im=im.crop((0,0,w,th))

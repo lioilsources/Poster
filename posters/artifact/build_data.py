@@ -14,6 +14,12 @@ cats={s["id"]:s["title"] for s in P["sheets"] if s["kind"]=="apps" and s["id"]!=
 EXTRA_ANDROID={"behanek":"https://play.google.com/store/apps/details?id=com.ol1n.behanek",
  "kaceny":"https://play.google.com/store/apps/details?id=com.ol1n.kaceny",
  "webtoon":"https://play.google.com/store/apps/details?id=com.ol1n.webtoon"}
+# živé podle lookupu App Storu a stránek Google Play, 2026-12-19
+EXTRA_ANDROID.update({k:"https://play.google.com/store/apps/details?id=com.ol1n."+v for k,v in dict(orbitrontactics="orbitronTactics",doodlebugs="doodlebugsRevival",
+ hajanek="hajanek",chess4princesses="princesschess",handwrittenstickers="handwrittenStickers",papanek="papanek").items()})
+EXTRA_IOS={k:"https://apps.apple.com/app/id"+v for k,v in dict(orbitrontactics="6786616881",doodlebugs="6785406119",hajanek="6825362297",chess4princesses="6835740612",webtoon="6825365010").items()}
+for a in H:
+    if not a["ios"] and a["slug"] in EXTRA_IOS: a["ios"]=EXTRA_IOS[a["slug"]]
 for a in H:
     if not a["android"] and a["slug"] in EXTRA_ANDROID: a["android"]=EXTRA_ANDROID[a["slug"]]
 apps=[]

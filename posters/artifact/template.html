@@ -105,10 +105,11 @@ button:disabled{opacity:.5;cursor:default}
 .x .bg{left:0;top:0;width:210mm;height:297mm;display:block;max-width:none}
 .x h1{left:12mm;top:11mm;width:186mm;font-size:54pt;line-height:1;font-weight:800;letter-spacing:-.02em;color:#F1F5EE;font-family:inherit}
 .x .off{left:11mm;top:35mm;font-size:104pt;line-height:1;font-weight:800;letter-spacing:-.015em;color:#FFD166;white-space:nowrap}
-.x .tag{left:12mm;top:84mm;width:68mm;background:#D62839;border-radius:4mm;padding:5mm 6mm 6mm;color:#fff}
+.x .note{left:12mm;top:73mm;width:104mm;font-size:13pt;line-height:1.2;font-weight:600;color:#F1F5EE}
+.x .tag{left:12mm;top:88mm;width:68mm;background:#D62839;border-radius:4mm;padding:5mm 6mm 6mm;color:#fff}
 .x .tag b{display:block;font-size:21pt;line-height:1.1;font-weight:800}
 .x .tag i{display:block;font-style:normal;font-size:56pt;line-height:1.1;font-weight:800;letter-spacing:-.015em;white-space:nowrap}
-.x .tag span{display:block;font-size:12.5pt;line-height:1.3;font-weight:600;margin-top:1mm;white-space:pre-line}
+.x .tag span{display:block;font-size:11.5pt;line-height:1.3;font-weight:600;margin-top:1mm;white-space:pre-line}
 .x .gift img{position:absolute;display:block;max-width:none}
 .x .ft{left:12mm;top:255mm;width:142mm;color:#12301D}
 .x .ft b{display:block;font-size:19pt;line-height:1.15;font-weight:800}
@@ -158,7 +159,14 @@ const COVER = {id:uid(),kind:"cover",title:"První český AI slop",sub:"Ananas&
 const FREE = {id:uid(),kind:"text",title:"Všechno zdarma",sub:"Žádná reklama, žádný prodej dat",text:"Každá appka je zdarma v plné základní verzi.\n\nPlacené jsou jen balíčky navíc (skiny, jazyky, hlasy).\n\nNikdy reklama, nikdy prodej dat.",color:""};
 /* Christmas sheet texts per language. To add a language, add a block with the same keys. */
 const XMAS = {
-  cs:{lang:"Čeština",title:"Vánoční výprodej",off:"−80 %",passName:"Ol1n Pass",passOff:"−50 %",passText:"Jeden nákup.\nVšechny appky. Navždy.",ftTitle:"Rozbal si appky pod stromečkem",ftText:"Naskenuj kód a vyber si appku, ve které Pass koupíš.\nNa App Storu i Google Play.",url:"olin.now/pass"}
+  "cs":{lang:"Čeština",title:"Vánoční výprodej",off:"−80 %",offNote:"proti koupi všech balíčků po jednom",passOff:"−60 %",passText:"499 Kč do 31. 12. 2026.\nVšechny appky. Navždy.",ftTitle:"Rozbal si appky pod stromečkem",ftText:"Naskenuj kód a vyber si appku, ve které Pass koupíš.\nNa App Storu i Google Play.",passName:"Ol1n Pass",url:"olin.now/pass"},
+  "en":{lang:"English",title:"Christmas sale",off:"−80%",offNote:"compared with buying every pack separately",passOff:"−60%",passText:"$19.99 until Dec 31, 2026.\nEvery app. Forever.",ftTitle:"Unwrap the apps under the tree",ftText:"Scan the code and pick an app to buy the Pass in.\nOn the App Store and Google Play.",passName:"Ol1n Pass",url:"olin.now/pass.en"},
+  "de":{lang:"Deutsch",title:"Weihnachtsangebot",off:"−80 %",offNote:"gegenüber dem Einzelkauf aller Pakete",passOff:"−60 %",passText:"19,99 $ bis 31.12.2026.\nAlle Apps. Für immer.",ftTitle:"Pack die Apps unterm Baum aus",ftText:"Code scannen und eine App wählen, in der du den Pass kaufst.\nIm App Store und bei Google Play.",passName:"Ol1n Pass",url:"olin.now/pass.en"},
+  "vi":{lang:"Tiếng Việt",title:"Khuyến mãi Giáng sinh",off:"−80%",offNote:"so với mua lẻ từng gói",passOff:"−60%",passText:"19,99 $ đến 31/12/2026.\nMọi ứng dụng. Mãi mãi.",ftTitle:"Mở quà ứng dụng dưới cây thông",ftText:"Quét mã và chọn ứng dụng để mua Pass.\nTrên App Store và Google Play.",passName:"Ol1n Pass",url:"olin.now/pass.en"},
+  "uk":{lang:"Українська",title:"Різдвяний розпродаж",off:"−80 %",offNote:"порівняно з купівлею всіх пакетів окремо",passOff:"−60 %",passText:"19,99 $ до 31.12.2026.\nУсі застосунки. Назавжди.",ftTitle:"Розпакуй застосунки під ялинкою",ftText:"Відскануй код і вибери застосунок, у якому купиш Pass.\nВ App Store і Google Play.",passName:"Ol1n Pass",url:"olin.now/pass.en"},
+  "es":{lang:"Español",title:"Rebajas de Navidad",off:"−80 %",offNote:"frente a comprar todos los paquetes por separado",passOff:"−60 %",passText:"19,99 $ hasta el 31/12/2026.\nTodas las apps. Para siempre.",ftTitle:"Abre las apps bajo el árbol",ftText:"Escanea el código y elige la app en la que comprar el Pass.\nEn App Store y Google Play.",passName:"Ol1n Pass",url:"olin.now/pass.en"},
+  "pt-BR":{lang:"Português (Brasil)",title:"Promoção de Natal",off:"−80%",offNote:"em relação a comprar todos os pacotes separadamente",passOff:"−60%",passText:"US$ 19,99 até 31/12/2026.\nTodos os apps. Para sempre.",ftTitle:"Abra os apps embaixo da árvore",ftText:"Escaneie o código e escolha o app para comprar o Pass.\nNa App Store e no Google Play.",passName:"Ol1n Pass",url:"olin.now/pass.en"},
+  "ja":{lang:"日本語",title:"クリスマスセール",off:"80%オフ",offNote:"全パックを個別に購入した場合との比較",passOff:"60%オフ",passText:"2026年12月31日まで$19.99。\nすべてのアプリをずっと。",ftTitle:"ツリーの下のアプリを開けよう",ftText:"コードを読み取り、Passを購入するアプリを選んでください。\nApp StoreとGoogle Playで。",passName:"Ol1n Pass",url:"olin.now/pass.en"}
 };
 const PASS_APPS = ["orbitrontactics","lexify","mirrorbooth","kirian","kaceny","handwrittenstickers","webtoon","doodlebugs","poetrystream","storyteller","papanek","behanek","puff","swypekids"]; // first version of the sheet, order of Pass/catalog/apps.json
 const GIFTS = ["orbitrontactics","lexify","rajon","mirrorbooth","astro","kirian",
@@ -205,7 +213,8 @@ function qrUri(text){
 }
 function appQrs(item){
   const a = APPS[item.slug]; if(!a || item.qr==="none") return [];
-  if(item.qr==="auto" && (a.ios || a.android)){
+  if(item.qr==="auto") return [{u:qrUri(webUrl("go/"+a.slug)),l:a.ios&&a.android?"App Store · Google Play":a.ios?"App Store":a.android?"Google Play":"olin.now"}];   // olin.now/go picks the store by phone
+  if(item.qr==="two" && (a.ios || a.android)){
     const q = []; if(a.ios) q.push({u:qrUri(iosUrl(a.ios)),l:"App Store"}); if(a.android) q.push({u:qrUri(playUrl(a.android)),l:"Google Play"}); return q; }
   return [{u:qrUri(webUrl(a.slug+".html")),l:"olin.now"}];
 }
@@ -253,14 +262,19 @@ function xmasBg(slots){
   for(const g of slots) s += `<ellipse cx="${g.x}" cy="${g.y+g.s*.54}" rx="${g.s*.58}" ry="${g.s*.11}" fill="#0F2A1B" opacity=".2"/>`;
   return svgUri(210,297,s);
 }
+const meas = document.createElement("canvas").getContext("2d");
+function fitPt(text, pt, mm){                 // largest size up to pt at which one line fits into mm
+  meas.font = '800 100px "Helvetica Neue",Helvetica,Arial,sans-serif';
+  return Math.min(pt, pt*mm/(meas.measureText(text).width/100*pt*.3528)).toFixed(1);
+}
 function xmasHTML(p){
   const items = (p.apps||[]).filter(it=>APPS[it.slug] && APPS[it.slug].icon).slice(0,XMAX), slots = giftSlots(items.length), T = k => esc(xt(p,k));
   const g0 = s => s*1.3;                       // a book stands taller than an icon
   const gifts = items.map((it,i) => { const a=APPS[it.slug], ar=a.ar||1, h=ar<1?g0(slots[i].s):slots[i].s, w=h*ar, g={...slots[i],w,h,y:slots[i].y-(h-slots[i].s)/2}, bw=slots[i].s*.62;
     return `<div class="gift" style="left:${g.x-w/2}mm;top:${g.y-h/2}mm;width:${w}mm;height:${h}mm;transform:rotate(${g.a}deg)"><img src="${a.icon}" style="left:0;top:0;width:${w}mm;height:${h}mm;border-radius:${ar<1?.8:g.s*.22}mm"><img src="${BOWS[i%3]}" style="left:${(w-bw)/2}mm;top:${-bw*(ar<1?.56:.4)}mm;width:${bw}mm;height:${bw*.6}mm"></div>`; }).join("");
-  return {style:"padding:0;background:#0F2A1B", html:`<div class="x"><img class="bg" src="${xmasBg(slots)}"><h1>${esc(p.title)}</h1><div class="off">${T("off")}</div>
-    <div class="tag"><b>${T("passName")}</b><i>${T("passOff")}</i><span>${T("passText")}</span></div>${gifts}
-    <div class="ft"><b>${T("ftTitle")}</b><p>${T("ftText")}</p><u>${T("url")}</u></div><img class="qr" src="${qrUri(p.qrUrl||webUrl("pass"))}"></div>`};
+  return {style:"padding:0;background:#0F2A1B", html:`<div class="x" lang="${p.lang||"cs"}"><img class="bg" src="${xmasBg(slots)}"><h1 style="font-size:${fitPt(p.title,54,184)}pt">${esc(p.title)}</h1><div class="off" style="font-size:${fitPt(xt(p,"off"),104,104)}pt">${T("off")}</div><div class="note">${T("offNote")}</div>
+    <div class="tag"><b>${T("passName")}</b><i style="font-size:${fitPt(xt(p,"passOff"),56,56)}pt">${T("passOff")}</i><span>${T("passText")}</span></div>${gifts}
+    <div class="ft"><b style="font-size:${fitPt(xt(p,"ftTitle"),19,140)}pt">${T("ftTitle")}</b><p>${T("ftText")}</p><u>${T("url")}</u></div><img class="qr" src="${qrUri(p.qrUrl||webUrl((p.lang||"cs")==="cs"?"pass":"pass.en"))}"></div>`};
 }
 
 /* ---------- plakát ---------- */
@@ -283,12 +297,13 @@ function posterHTML(ex, preview){
   if(p.kind==="apps"){
     const L = p.layout||4, {c,r} = LAYOUT[L];
     const cardH = (197-(r-1)*5)/r, phH = cardH-7, phW = phH*9/19.5;
-    const d = L===2 ? {ic:14,h2:24,tx:12.5,qr:30,lines:6} : L===4 ? {ic:11,h2:17,tx:10.5,qr:19,lines:4} : {ic:9,h2:14.5,tx:9.5,qr:22,lines:3};
+    const d = L===2 ? {ic:14,h2:24,tx:12.5,qr:30,qr1:38,lines:6} : L===4 ? {ic:11,h2:17,tx:10.5,qr:19,qr1:28,lines:4} : {ic:9,h2:14.5,tx:9.5,qr:22,qr1:25,lines:3};
     const cards = ex.items.map(it => {
       const a = APPS[it.slug]; if(!a) return "";
       const shot = it.shot>=0 ? a.shots[Math.min(it.shot,a.shots.length-1)] : null;
       const ph = shot ? `<img src="${shot}">` : `<div class="soon">${esc(it.name||a.name)}<br>Brzy</div>`;
-      const qrs = appQrs(it).map(q=>`<div class="p-q"><img src="${q.u}" style="width:${d.qr}mm;height:${d.qr}mm">${q.l}</div>`).join("");
+      const qq = appQrs(it), qs = qq.length===1 ? d.qr1 : d.qr;
+      const qrs = qq.map(q=>`<div class="p-q"><img src="${q.u}" style="width:${qs}mm;height:${qs}mm">${q.l}</div>`).join("");
       const lh = d.tx*1.3*0.3528;
       return `<div class="p-card"><div class="p-phone" style="width:${phW.toFixed(2)}mm;height:${phH.toFixed(2)}mm">${ph}</div>
         <div class="p-info"><div class="p-ic">${a.icon?`<img src="${a.icon}" style="width:${d.ic}mm;height:${d.ic}mm">`:""}<h2 style="font-size:${d.h2}pt">${esc(it.name||a.name)}</h2></div>
@@ -350,8 +365,9 @@ function renderEditor(){
     h += `<div class="panel"><h2>Vánoční plakát</h2>
       <div class="row"><label>Jazyk<select id="x-lang">${Object.entries(XMAS).map(([k,v])=>`<option value="${k}" ${p.lang===k?"selected":""}>${v.lang}</option>`).join("")}</select></label>
       <label>Typ listu<select id="f-kind">${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${p.kind===k?"selected":""}>${v}</option>`).join("")}</select></label></div>
+      <button data-a="xlangs">+ Přidat listy v ostatních jazycích</button>
       <label>Nadpis<input type="text" id="f-title" value="${esc(p.title)}"></label>
-      ${F("off","Velká sleva")}<div class="row">${F("passName","Název na štítku")}${F("passOff","Sleva na štítku")}</div>${F("passText","Text na štítku",1)}
+      ${F("off","Velká sleva")}${F("offNote","Co znamená velká sleva")}<div class="row">${F("passName","Název na štítku")}${F("passOff","Sleva na štítku")}</div>${F("passText","Text na štítku",1)}
       ${F("ftTitle","Věta dole")}${F("ftText","Text dole",1)}${F("url","Adresa u QR")}
       <label>Odkaz QR (prázdné = olin.now/pass?src=místo)<input type="url" data-x="qrUrl" value="${esc(p.qrUrl||"")}"></label></div>
       <div class="panel"><h2>Dárky pod stromečkem (${p.apps.length})</h2><p class="hint">Na list se vejde ${XMAX} ikon. Pořadí jde zezadu dopředu.</p><div class="apps">` +
@@ -374,7 +390,7 @@ function renderEditor(){
           <label>Název<input type="text" data-a="aname" data-i="${i}" value="${esc(it.name||"")}" placeholder="${esc(a.name)}"></label>
           <label>Popis<textarea data-a="adesc" data-i="${i}" rows="2" placeholder="${esc(a.tagline)}">${esc(it.desc||"")}</textarea></label></details>
           <div class="strip" role="group" aria-label="Screenshot">${a.shots.map((u,k)=>`<button type="button" class="${it.shot===k?"on":""}" data-a="pick" data-i="${i}" data-k="${k}" title="Screenshot ${k+1}"><img src="${u}" alt="Screenshot ${k+1}"><b>${k+1}</b></button>`).join("")}<button type="button" class="none ${it.shot<0?"on":""}" data-a="pick" data-i="${i}" data-k="-1">Bez screenshotu</button></div>
-          <span class="sel"><select data-a="qr" data-i="${i}" aria-label="QR"><option value="auto" ${it.qr==="auto"?"selected":""}>QR: ${a.ios&&a.android?"obchody":a.ios?"App Store":a.android?"Google Play":"stránka"}</option><option value="page" ${it.qr==="page"?"selected":""}>QR: stránka olin.now</option><option value="none" ${it.qr==="none"?"selected":""}>Bez QR</option></select></span></div>`; }).join("") +
+          <span class="sel"><select data-a="qr" data-i="${i}" aria-label="QR"><option value="auto" ${it.qr==="auto"?"selected":""}>Jeden QR pro oba obchody</option>${a.ios&&a.android?`<option value="two" ${it.qr==="two"?"selected":""}>Dva QR: App Store a Google Play</option>`:""}<option value="page" ${it.qr==="page"?"selected":""}>QR: stránka olin.now</option><option value="none" ${it.qr==="none"?"selected":""}>Bez QR</option></select></span></div>`; }).join("") +
         `</div><div class="row"><select id="add-app"><option value="">Přidat appku…</option>${Object.entries(D.cats).map(([c,n])=>`<optgroup label="${esc(n)}">${D.apps.filter(a=>a.cat===c).map(a=>`<option value="${a.slug}">${esc(a.name)}${a.ios||a.android?" ★":""}</option>`).join("")}</optgroup>`).join("")}</select>
         <select id="add-cat"><option value="">Přidat celou kategorii…</option>${Object.entries(D.cats).map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join("")}<option value="_store">Appky v obchodech ★</option></select></div>`;
     } else {
@@ -516,6 +532,9 @@ document.addEventListener("click", ev => {
   else if(a==="del"){ if(S.pages.length>1){ S.pages.splice(i,1); cur = Math.min(cur, expand().length-1); structure(); } }
   else if(a==="addapps"){ S.pages.push({id:uid(),kind:"apps",title:"Nový list",sub:"",color:"",layout:4,apps:[]}); cur = expand().length-1; structure(); }
   else if(a==="addtext"){ S.pages.push({id:uid(),kind:"text",title:"Nový text",sub:"",color:"",text:"Tvůj text.",}); cur = expand().length-1; structure(); }
+  else if(a==="xlangs"){ const have = S.pages.filter(q=>q.kind==="xmas").map(q=>q.lang||"cs");
+    const add = Object.keys(XMAS).filter(l=>!have.includes(l)).map(l=>({...xmasPage(),lang:l,title:XMAS[l].title,apps:p.apps.map(x=>({...x}))}));
+    S.pages.splice(S.pages.indexOf(p)+1,0,...add); structure(); }
   else if(a==="addxmas"){ S.pages.push(xmasPage()); cur = expand().length-1; structure(); }
   else if(a==="pick"){ p.apps[i].shot=+b.dataset.k; save(); renderEditor(); renderPreview(); }
   else if(a==="aup"||a==="adown"){ move(p.apps,i,a==="aup"?-1:1); structure(); }

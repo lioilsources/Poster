@@ -1,0 +1,227 @@
+{
+ "en": {
+  "name": "Christmas cookies",
+  "short": "Czech classics and cookies from 9 world regions",
+  "long": "Bake 50 Christmas cookies, 10 Czech classics and 40 treats from Europe, the Americas, Asia, Africa and Oceania."
+ },
+ "cs": {
+  "name": "Vánoční cukroví",
+  "short": "České klasiky a cukroví z 9 koutů světa",
+  "long": "Upeč 50 druhů cukroví, 10 českých klasik a 40 dobrot z Evropy, Ameriky, Asie, Afriky a Oceánie."
+ },
+ "sk": {
+  "name": "Vianočné pečivo",
+  "short": "České klasiky a pečivo z 9 kútov sveta",
+  "long": "Upeč 50 druhov pečiva, 10 českých klasík a 40 dobrôt z Európy, Ameriky, Ázie, Afriky a Oceánie."
+ },
+ "de": {
+  "name": "Weihnachtsplätzchen",
+  "short": "Tschechische Klassiker und Plätzchen der Welt",
+  "long": "Backe 50 Plätzchen, 10 tschechische Klassiker und 40 aus Europa, Amerika, Asien, Afrika und Ozeanien."
+ },
+ "pl": {
+  "name": "Świąteczne ciasteczka",
+  "short": "Czeska klasyka i ciasteczka z 9 regionów świata",
+  "long": "Upiecz 50 ciasteczek, 10 czeskich klasyków i 40 przysmaków z Europy, Ameryk, Azji, Afryki i Oceanii."
+ },
+ "fr": {
+  "name": "Biscuits de Noël",
+  "short": "Classiques tchèques et biscuits de 9 régions",
+  "long": "Prépare 50 biscuits de Noël, 10 classiques tchèques et 40 douceurs d'Europe, des Amériques, d'Asie et d'Afrique."
+ },
+ "es": {
+  "name": "Galletas navideñas",
+  "short": "Clásicos checos y galletas de 9 regiones",
+  "long": "Hornea 50 galletas navideñas, 10 clásicos checos y 40 dulces de Europa, América, Asia, África y Oceanía."
+ },
+ "it": {
+  "name": "Biscotti di Natale",
+  "short": "Classici cechi e biscotti da 9 regioni",
+  "long": "Sforna 50 biscotti di Natale, 10 classici cechi e 40 dolcetti da Europa, Americhe, Asia, Africa e Oceania."
+ },
+ "pt-BR": {
+  "name": "Biscoitos de Natal",
+  "short": "Clássicos tchecos e biscoitos de 9 regiões",
+  "long": "Faça 50 biscoitos de Natal, 10 clássicos tchecos e 40 doces da Europa, Américas, Ásia, África e Oceania."
+ },
+ "pt-PT": {
+  "name": "Bolachas de Natal",
+  "short": "Clássicos checos e bolachas de 9 regiões",
+  "long": "Faz 50 bolachas de Natal, 10 clássicos checos e 40 doces da Europa, Américas, Ásia, África e Oceânia."
+ },
+ "nl": {
+  "name": "Kerstkoekjes",
+  "short": "Tsjechische klassiekers en koekjes uit 9 regio's",
+  "long": "Bak 50 kerstkoekjes, 10 Tsjechische klassiekers en 40 lekkernijen uit Europa, Amerika, Azië, Afrika en Oceanië."
+ },
+ "da": {
+  "name": "Julesmåkager",
+  "short": "Tjekkiske klassikere og småkager fra 9 regioner",
+  "long": "Bag 50 julesmåkager, 10 tjekkiske klassikere og 40 lækkerier fra Europa, Amerika, Asien, Afrika og Oceanien."
+ },
+ "sv": {
+  "name": "Julkakor",
+  "short": "Tjeckiska klassiker och kakor från 9 regioner",
+  "long": "Baka 50 julkakor, 10 tjeckiska klassiker och 40 godsaker från Europa, Amerika, Asien, Afrika och Oceanien."
+ },
+ "nb": {
+  "name": "Julekaker",
+  "short": "Tsjekkiske klassikere og kaker fra 9 regioner",
+  "long": "Bak 50 julekaker, 10 tsjekkiske klassikere og 40 godbiter fra Europa, Amerika, Asia, Afrika og Oseania."
+ },
+ "fi": {
+  "name": "Joulupikkuleivät",
+  "short": "Tšekkiläisiä klassikoita ja pikkuleipiä 9 alueelta",
+  "long": "Leivo 50 joulupikkuleipää, 10 tšekkiläistä klassikkoa ja 40 herkkua Euroopasta, Amerikasta, Aasiasta ja Afrikasta."
+ },
+ "hu": {
+  "name": "Karácsonyi aprósütemények",
+  "short": "Cseh klasszikusok és kekszek 9 régióból",
+  "long": "Süss 50 karácsonyi kekszet, 10 cseh klasszikust és 40 finomságot Európából, Amerikából, Ázsiából és Afrikából."
+ },
+ "ro": {
+  "name": "Fursecuri de Crăciun",
+  "short": "Clasice cehești și fursecuri din 9 regiuni",
+  "long": "Coace 50 de fursecuri de Crăciun, 10 clasice cehești și 40 de dulciuri din Europa, Americi, Asia și Africa."
+ },
+ "hr": {
+  "name": "Božićni kolačići",
+  "short": "Češki klasici i kolačići iz 9 regija svijeta",
+  "long": "Ispeci 50 božićnih kolačića, 10 čeških klasika i 40 slastica iz Europe, Amerike, Azije, Afrike i Oceanije."
+ },
+ "sl": {
+  "name": "Božični piškoti",
+  "short": "Češka klasika in piškoti iz 9 regij sveta",
+  "long": "Speci 50 božičnih piškotov, 10 čeških klasik in 40 dobrot iz Evrope, Amerike, Azije, Afrike in Oceanije."
+ },
+ "ca": {
+  "name": "Galetes de Nadal",
+  "short": "Clàssics txecs i galetes de 9 regions del món",
+  "long": "Fes 50 galetes de Nadal, 10 clàssics txecs i 40 delícies d'Europa, Amèrica, Àsia, Àfrica i Oceania."
+ },
+ "el": {
+  "name": "Χριστουγεννιάτικα μπισκότα",
+  "short": "Τσέχικα κλασικά και μπισκότα από 9 περιοχές",
+  "long": "Ψήσε 50 χριστουγεννιάτικα μπισκότα, 10 τσέχικα κλασικά και 40 λιχουδιές από Ευρώπη, Αμερική, Ασία και Αφρική."
+ },
+ "ru": {
+  "name": "Рождественское печенье",
+  "short": "Чешская классика и печенье из 9 регионов",
+  "long": "Испеки 50 рождественских печений, 10 чешских классик и 40 лакомств из Европы, Америки, Азии и Африки."
+ },
+ "uk": {
+  "name": "Різдвяне печиво",
+  "short": "Чеська класика і печиво з 9 регіонів світу",
+  "long": "Спечи 50 різдвяних печив, 10 чеських класичних і 40 смаколиків з Європи, Америки, Азії, Африки та Океанії."
+ },
+ "tr": {
+  "name": "Noel kurabiyeleri",
+  "short": "Çek klasikleri ve 9 bölgeden kurabiyeler",
+  "long": "50 Noel kurabiyesi pişir, 10 Çek klasiği ve Avrupa, Amerika, Asya, Afrika ve Okyanusya'dan 40 lezzet."
+ },
+ "he": {
+  "name": "עוגיות חג המולד",
+  "short": "קלאסיקות צ'כיות ועוגיות מ-9 אזורים בעולם",
+  "long": "אפו 50 עוגיות חג, 10 קלאסיקות צ'כיות ו-40 מטעמים מאירופה, אמריקה, אסיה, אפריקה ואוקיאניה."
+ },
+ "ar": {
+  "name": "كعك عيد الميلاد",
+  "short": "كلاسيكيات تشيكية وبسكويت من 9 مناطق",
+  "long": "اخبز 50 نوعًا من البسكويت، 10 كلاسيكيات تشيكية و40 حلوى من أوروبا والأمريكتين وآسيا وأفريقيا وأوقيانوسيا."
+ },
+ "ur": {
+  "name": "کرسمس کوکیز",
+  "short": "چیک کلاسک اور 9 خطوں کے بسکٹ",
+  "long": "کرسمس کے 50 بسکٹ بنائیں، 10 چیک کلاسک اور یورپ، امریکہ، ایشیا، افریقہ اور اوشیانا کی 40 مٹھائیاں۔"
+ },
+ "hi": {
+  "name": "क्रिसमस कुकीज़",
+  "short": "चेक क्लासिक और 9 क्षेत्रों की कुकीज़",
+  "long": "50 क्रिसमस कुकीज़ बनाएँ, 10 चेक क्लासिक और यूरोप, अमेरिका, एशिया, अफ़्रीका व ओशिनिया की 40 मिठाइयाँ।"
+ },
+ "bn": {
+  "name": "বড়দিনের কুকিজ",
+  "short": "চেক ক্লাসিক আর ৯টি অঞ্চলের কুকি",
+  "long": "৫০টি ক্রিসমাস কুকি বানাও, ১০টি চেক ক্লাসিক আর ইউরোপ, আমেরিকা, এশিয়া, আফ্রিকা ও ওশেনিয়ার ৪০টি মিষ্টি।"
+ },
+ "gu": {
+  "name": "ક્રિસમસ કૂકીઝ",
+  "short": "ચેક ક્લાસિક અને 9 પ્રદેશોની કૂકીઝ",
+  "long": "50 ક્રિસમસ કૂકીઝ બનાવો, 10 ચેક ક્લાસિક અને યુરોપ, અમેરિકા, એશિયા, આફ્રિકા અને ઓશનિયાની 40 મીઠાઈઓ."
+ },
+ "kn": {
+  "name": "ಕ್ರಿಸ್ಮಸ್ ಕುಕೀಸ್",
+  "short": "ಚೆಕ್ ಕ್ಲಾಸಿಕ್ ಮತ್ತು 9 ಪ್ರದೇಶಗಳ ಕುಕೀಗಳು",
+  "long": "50 ಕ್ರಿಸ್ಮಸ್ ಕುಕೀಗಳನ್ನು ಮಾಡಿ, 10 ಚೆಕ್ ಕ್ಲಾಸಿಕ್ ಮತ್ತು ಯುರೋಪ್, ಅಮೆರಿಕ, ಏಷ್ಯಾ, ಆಫ್ರಿಕಾದ 40 ಸಿಹಿಗಳು."
+ },
+ "ml": {
+  "name": "ക്രിസ്മസ് കുക്കീസ്",
+  "short": "ചെക്ക് ക്ലാസിക്കുകളും 9 മേഖലകളിലെ കുക്കികളും",
+  "long": "50 ക്രിസ്മസ് കുക്കികൾ ഉണ്ടാക്കൂ, 10 ചെക്ക് ക്ലാസിക്കുകളും യൂറോപ്പ്, അമേരിക്ക, ഏഷ്യ, ആഫ്രിക്കയിലെ 40 പലഹാരങ്ങളും."
+ },
+ "mr": {
+  "name": "ख्रिसमस कुकीज",
+  "short": "चेक क्लासिक आणि 9 प्रदेशांच्या कुकीज",
+  "long": "50 ख्रिसमस कुकीज बनवा, 10 चेक क्लासिक आणि युरोप, अमेरिका, आशिया, आफ्रिका व ओशनियाचे 40 गोड पदार्थ."
+ },
+ "or": {
+  "name": "ଖ୍ରୀଷ୍ଟମାସ କୁକିଜ୍",
+  "short": "ଚେକ କ୍ଲାସିକ ଓ 9ଟି ଅଞ୍ଚଳର କୁକିଜ",
+  "long": "50ଟି କ୍ରିସମାସ କୁକିଜ ତିଆରି କରନ୍ତୁ, 10ଟି ଚେକ କ୍ଲାସିକ ଓ ୟୁରୋପ, ଆମେରିକା, ଏସିଆ, ଆଫ୍ରିକାର 40ଟି ମିଠା।"
+ },
+ "pa": {
+  "name": "ਕ੍ਰਿਸਮਸ ਕੁਕੀਜ਼",
+  "short": "ਚੈੱਕ ਕਲਾਸਿਕ ਅਤੇ 9 ਖੇਤਰਾਂ ਦੀਆਂ ਕੁਕੀਜ਼",
+  "long": "50 ਕ੍ਰਿਸਮਸ ਕੁਕੀਜ਼ ਬਣਾਓ, 10 ਚੈੱਕ ਕਲਾਸਿਕ ਅਤੇ ਯੂਰਪ, ਅਮਰੀਕਾ, ਏਸ਼ੀਆ, ਅਫ਼ਰੀਕਾ ਤੇ ਓਸ਼ੇਨੀਆ ਦੀਆਂ 40 ਮਿਠਾਈਆਂ।"
+ },
+ "ta": {
+  "name": "கிறிஸ்துமஸ் குக்கீகள்",
+  "short": "செக் கிளாசிக் மற்றும் 9 பகுதிகளின் குக்கீகள்",
+  "long": "50 கிறிஸ்துமஸ் குக்கீகள், 10 செக் கிளாசிக் மற்றும் ஐரோப்பா, அமெரிக்கா, ஆசியா, ஆப்பிரிக்காவின் 40 இனிப்புகள்."
+ },
+ "te": {
+  "name": "క్రిస్మస్ కుకీలు",
+  "short": "చెక్ క్లాసిక్‌లు, 9 ప్రాంతాల కుకీలు",
+  "long": "50 క్రిస్మస్ కుకీలు చేయండి, 10 చెక్ క్లాసిక్‌లు, యూరప్, అమెరికా, ఆసియా, ఆఫ్రికాల 40 తీపి వంటకాలు."
+ },
+ "th": {
+  "name": "คุกกี้คริสต์มาส",
+  "short": "คุกกี้คลาสสิกเช็กและคุกกี้จาก 9 ภูมิภาค",
+  "long": "อบคุกกี้คริสต์มาส 50 แบบ คลาสสิกเช็ก 10 แบบ และขนมจากยุโรป อเมริกา เอเชีย แอฟริกา และโอเชียเนีย 40 แบบ"
+ },
+ "vi": {
+  "name": "Bánh quy Giáng sinh",
+  "short": "Bánh Séc kinh điển và bánh quy từ 9 vùng",
+  "long": "Nướng 50 loại bánh quy Giáng sinh, 10 món Séc kinh điển và 40 món từ châu Âu, châu Mỹ, châu Á và châu Phi."
+ },
+ "id": {
+  "name": "Kue Natal",
+  "short": "Klasik Ceko dan kue kering dari 9 wilayah",
+  "long": "Panggang 50 kue Natal, 10 klasik Ceko dan 40 kudapan dari Eropa, Amerika, Asia, Afrika, dan Oseania."
+ },
+ "ms": {
+  "name": "Biskut Krismas",
+  "short": "Klasik Czech dan biskut dari 9 rantau",
+  "long": "Bakar 50 biskut Krismas, 10 klasik Czech dan 40 juadah dari Eropah, Amerika, Asia, Afrika dan Oceania."
+ },
+ "ja": {
+  "name": "クリスマスクッキー",
+  "short": "チェコの定番と世界9地域のクッキー",
+  "long": "クリスマスクッキーを50種。チェコの定番10種と、ヨーロッパ、アメリカ、アジア、アフリカ、オセアニアの40種。"
+ },
+ "ko": {
+  "name": "크리스마스 쿠키",
+  "short": "체코 클래식과 세계 9개 지역의 쿠키",
+  "long": "크리스마스 쿠키 50가지를 구워 보세요. 체코 클래식 10가지와 유럽, 아메리카, 아시아, 아프리카의 40가지."
+ },
+ "zh-Hans": {
+  "name": "圣诞饼干",
+  "short": "捷克经典和世界9个地区的饼干",
+  "long": "烤50种圣诞饼干：10种捷克经典，以及来自欧洲、美洲、亚洲、非洲和大洋洲的40种美味。"
+ },
+ "zh-Hant": {
+  "name": "聖誕餅乾",
+  "short": "捷克經典和世界9個地區的餅乾",
+  "long": "烤50種聖誕餅乾：10種捷克經典，以及來自歐洲、美洲、亞洲、非洲和大洋洲的40種美味。"
+ }
+}

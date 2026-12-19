@@ -1,0 +1,42 @@
+{
+ "en": {
+  "name": "Christmas ducks",
+  "short": "Ducks in Santa hats over a snowy village",
+  "long": "Santa-hat ducks fly over a snowy pond. The Christmas look is in the Holidays & seasons pack, a one-off purchase."
+ },
+ "cs": {
+  "name": "Vánoční kačeny",
+  "short": "Kačeny v čepicích nad zasněženou vesnicí",
+  "long": "Nad zasněženým rybníkem létají kačeny v čepicích. Vánoční vzhled je v placeném balíčku Svátky a sezóny."
+ },
+ "de": {
+  "name": "Weihnachtsenten",
+  "short": "Enten mit Nikolausmütze über dem Winterdorf",
+  "long": "Enten mit Nikolausmütze fliegen über den verschneiten Teich. Der Look ist im kostenpflichtigen Paket Feste & Saisons."
+ },
+ "pl": {
+  "name": "Świąteczne kaczki",
+  "short": "Kaczki w czapkach nad zaśnieżoną wioską",
+  "long": "Kaczki w czapkach Mikołaja latają nad zaśnieżonym stawem. Świąteczny wygląd jest w płatnym pakiecie."
+ },
+ "sk": {
+  "name": "Vianočné kačice",
+  "short": "Kačice v čiapkach nad zasneženou dedinou",
+  "long": "Nad zasneženým rybníkom lietajú kačice v čiapkach. Vianočný vzhľad je v platenom balíčku."
+ },
+ "es": {
+  "name": "Patos navideños",
+  "short": "Patos con gorro sobre un pueblo nevado",
+  "long": "Patos con gorro de Papá Noel vuelan sobre un estanque nevado. El aspecto navideño está en un paquete de pago."
+ },
+ "fr": {
+  "name": "Canards de Noël",
+  "short": "Des canards en bonnet sur un village enneigé",
+  "long": "Des canards en bonnet de Noël survolent un étang enneigé. Ce style de Noël fait partie d'un pack payant."
+ },
+ "it": {
+  "name": "Anatre di Natale",
+  "short": "Anatre col cappello sopra un paese innevato",
+  "long": "Anatre col cappello di Babbo Natale volano su uno stagno innevato. Lo stile natalizio è in un pacchetto a pagamento."
+ }
+}

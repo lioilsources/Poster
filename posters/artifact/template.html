@@ -124,7 +124,7 @@ button:disabled{opacity:.5;cursor:default}
 /* Christmas back sheet: one card per gift, 3 columns */
 .k{width:210mm;height:297mm;flex:none;display:flex;flex-direction:column;background:#E6F1EB;color:#12301D}
 .k .hd{height:25mm;flex:none;background:#0F2A1B;padding:4.5mm 9mm 0;position:relative}
-.k .hd b{display:block;font-size:25pt;line-height:1.1;font-weight:800;color:#FFD166;white-space:nowrap}
+.k .hd b{display:block;height:9.800mm;font-size:25pt;line-height:1.1;font-weight:800;color:#FFD166;white-space:nowrap}
 .k .hd p{font-size:10.5pt;line-height:1.3;font-weight:600;color:#F1F5EE;margin-top:1mm}
 .k .gr{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm 2mm;padding:2.5mm 8mm 8mm}
 .k .c{background:#fff;border-radius:2.5mm;position:relative;min-width:0;min-height:0;overflow:hidden}
@@ -134,7 +134,12 @@ button:disabled{opacity:.5;cursor:default}
 .k .ic{display:block;border-radius:1.8mm}
 .k .t{left:32.2mm;right:1.2mm;top:1.4mm}
 .k .t h2{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10pt;line-height:1.15;font-weight:800;color:#B81D2E;white-space:nowrap}
-.k .t li{list-style:none;font-size:7.4pt;line-height:1.18;font-weight:500;margin-top:1mm;padding-left:2.2mm;position:relative}
+.k .mk{width:4.200mm;height:4.200mm}
+.k .lg{position:absolute;left:143mm;top:2.200mm;font-size:8.5pt;font-weight:700;color:#F1F5EE}
+.k .lg span{display:flex;align-items:center;height:4.200mm;white-space:nowrap}
+.k .lg img{width:3.600mm;height:3.600mm;margin-right:1.600mm}
+.k .t:lang(ja) li{word-break:auto-phrase}
+.k .t li{list-style:none;line-height:1.18;font-weight:500;margin-top:1mm;padding-left:2.2mm;position:relative}
 .k .t li i{position:absolute;left:0;top:1.05mm;width:1.1mm;height:1.1mm;border-radius:50%;background:#278C4E}
 </style></head><body>
 
@@ -161,6 +166,7 @@ button:disabled{opacity:.5;cursor:default}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 const D = __DATA__;
+const BACK_T = __BACKI18N__;                     // back sheet in eight languages; Czech features live in BACK
 const BACK = __BACK__;                          // back sheet: three features and one screenshot per gift
 const APPS = Object.fromEntries([...D.apps, ...D.extra].map(a => [a.slug, a]));
 const CAT_COL = {deti:"#FF6B6B",hry:"#7B2CBF",ai:"#00A896",hudba:"#F72585",pomocnici:"#3A86FF",firmy:"#495867"};
@@ -196,9 +202,11 @@ const GIFTS = ["orbitrontactics","lexify","rajon","mirrorbooth","astro","kirian"
   "chess4princesses","puff","hajanek","kniha","chemomat","fotballsimulator","swypekids"]; // back row first
 const XMAX = 28;
 function xmasPage(){ return {id:uid(),kind:"xmas",lang:"cs",title:XMAS.cs.title,sub:"",color:"",layout:4,apps:GIFTS.filter(s=>APPS[s]).map(s=>ap(s))}; }
-const BACK_TITLE = "Co je pod stromečkem", BACK_SUB = "Naskenuj kód u appky. Otevře se App Store, Google Play, nebo její stránka na olin.now.";
-function backPage(){ return {id:uid(),kind:"xback",lang:"cs",title:BACK_TITLE,sub:BACK_SUB,color:"",layout:4,
-  apps:GIFTS.filter(s=>APPS[s]&&BACK[s]).sort((a,b)=>APPS[a].name.localeCompare(APPS[b].name,"cs")).map(s=>ap(s))}; }
+const bt = p => BACK_T[p&&p.lang] || BACK_T.cs;
+const bname = (it,l) => it.name || (BACK_T[l]||BACK_T.cs).names[it.slug] || APPS[it.slug].name;
+function backApps(l){ const n = s => bname({slug:s},l); return GIFTS.filter(s=>APPS[s]&&BACK[s]).sort((a,b)=>n(a).localeCompare(n(b),l)).map(s=>ap(s)); }
+function backPage(l="cs"){ return {id:uid(),kind:"xback",lang:l,title:BACK_T[l].title,sub:BACK_T[l].sub,color:"",layout:4,apps:backApps(l)}; }
+const passState = it => it.pass || (it.slug==="kniha" ? "no" : PASS_APPS.includes(it.slug) ? "in" : "soon");   // Pass/catalog/apps.json: first wave, "Pass planned", not an app
 const xt = (p,k) => p[k] ?? (XMAS[p.lang]||XMAS.cs)[k];
 function storePage(){return {id:uid(),kind:"apps",title:"Teď v obchodech",sub:"Nainstaluj hned — App Store i Google Play",color:"",layout:6,apps:["swypekids","lexify","mirrorbooth","kirian","puff","storyteller"].filter(s=>APPS[s]).map(s=>ap(s))}}
 function catPage(c){return {id:uid(),kind:"apps",title:D.cats[c],sub:"Naskenuj a vyzkoušej",color:CAT_COL[c]||"",layout:4,apps:D.apps.filter(a=>a.cat===c).map(a=>ap(a.slug))}}
@@ -311,18 +319,30 @@ function backQr(slug){                       // tighter than qrUri: no built-in 
   const u = q.createDataURL(8,0); qrCache.set(key,u); return u;
 }
 const tie = s => s.replace(/(^|[\s(])([kosuvzaiKOSUVZAI]) /g,"$1$2\u00a0").replace(/(\d) (?=\S)/g,"$1\u00a0");   // Czech: no one-letter word or number at the end of a line
-const feats = it => it.feat!=null ? it.feat.split("\n").filter(x=>x.trim()).slice(0,3) : BACK[it.slug] ? BACK[it.slug].f : [APPS[it.slug].tagline];
+const feats = (it,l) => it.feat!=null ? it.feat.split("\n").filter(x=>x.trim()).slice(0,3) : ((BACK_T[l]||{}).f||{})[it.slug] || (BACK[it.slug] ? BACK[it.slug].f : [APPS[it.slug].tagline]);
+const MARK = {in:["#278C4E","M4 8.300l2.700 2.700L12 5.500","#fff"], soon:["#FFD166","M8 4v8M4 8h8","#0F2A1B"], no:["#C9D3CD","M4.500 8h7","#0F2A1B"]};
+for(const k in MARK){ const [c,d,i] = MARK[k]; MARK[k] = svgUri(16,16,`<circle cx="8" cy="8" r="7.500" fill="${c}" stroke="#fff"/><path d="${d}" fill="none" stroke="${i}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`); }
+function listPt(lis, lang, mm){              // largest size from 7.4 pt down at which the three features fit under the name
+  const d = document.createElement("div"); d.className = "poster"; d.lang = lang; d.style.cssText = "position:absolute;left:-9999px;top:0;visibility:hidden";
+  d.innerHTML = `<div class="k"><div class="t" style="width:29.900mm"><ul>${lis}</ul></div></div>`; document.body.appendChild(d);
+  const u = d.querySelector("ul"); let pt = 7.4; for(;pt>5.8;pt-=.1){ u.style.fontSize = pt+"pt"; if(u.getBoundingClientRect().height<=mm*96/25.4) break; }
+  d.remove(); return pt;
+}
 function backHTML(p){
-  const its = p.apps.filter(it=>APPS[it.slug]).slice(0,27), rows = Math.max(1,Math.ceil(its.length/3));
+  const l = BACK_T[p.lang] ? p.lang : "cs", t = BACK_T[l], its = p.apps.filter(it=>APPS[it.slug]).slice(0,27), rows = Math.max(1,Math.ceil(its.length/3));
   const cardH = (261.5-(rows-1)*1.6)/rows, L = Math.min(cardH,27.64)-2.8, W = L*9/19.5+.6, I = 10;
-  const cards = its.map(it => { const a = APPS[it.slug], b = BACK[it.slug], land = b&&b.land, shot = b ? b.shot : a.shots[0], n = it.name||a.name, ar = a.ar||1, Q = land ? L-W-1.8 : 13.6;   // 1.8 mm keeps the quiet zone free
+  const lis = its.map(it=>feats(it,l).map(f=>`<li><i></i>${esc(l==="cs"||l==="uk"?tie(f):f)}</li>`).join(""));
+  const pts = lis.map(x=>listPt(x,l,cardH-1.4-4.1-.9)), base = Math.max(6.5,Math.min(...pts));   // one size for the whole sheet, smaller only where a card needs it
+  const cards = its.map((it,n) => { const a = APPS[it.slug], b = BACK[it.slug], land = b&&b.land, shot = b ? b.shot : a.shots[0], name = bname(it,l), ar = a.ar||1, Q = land ? L-W-1.8 : 13.6;   // 1.8 mm keeps the quiet zone free
     const ph = `<div class="ph" style="left:1.4mm;top:1.4mm;width:${(land?L:W).toFixed(2)}mm;height:${(land?W:L).toFixed(2)}mm">${shot?`<img src="${shot}">`:""}</div>`;
-    const qx = land ? 1.4+L-Q : 1.4+W+2, qy = 1.4+L-Q;
-    const ic = land ? [1.4, 1.4+L-I] : [qx+(Q-I*Math.min(1,ar))/2, 1.4];
-    return `<div class="c">${ph}${a.icon?`<img class="ic" src="${a.icon}" style="left:${ic[0].toFixed(2)}mm;top:${ic[1].toFixed(2)}mm;width:${(I*Math.min(1,ar)).toFixed(2)}mm;height:${I}mm${ar<1?";border-radius:.4mm":""}">`:""}
+    const qx = land ? 1.4+L-Q : 1.4+W+2, qy = 1.4+L-Q, iw = I*Math.min(1,ar);
+    const ic = land ? [1.4, 1.4+L-I] : [qx+(Q-iw)/2, 1.4];
+    return `<div class="c">${ph}${a.icon?`<img class="ic" src="${a.icon}" style="left:${ic[0].toFixed(2)}mm;top:${ic[1].toFixed(2)}mm;width:${iw.toFixed(2)}mm;height:${I}mm${ar<1?";border-radius:.4mm":""}">`:""}
       <img src="${backQr(it.slug)}" style="left:${qx.toFixed(2)}mm;top:${qy.toFixed(2)}mm;width:${Q}mm;height:${Q}mm">
-      <div class="t"><h2 style="font-size:${fitPt(n,10,29)}pt">${esc(n)}</h2><ul>${feats(it).map(f=>`<li><i></i>${esc(tie(f))}</li>`).join("")}</ul></div></div>`; }).join("");
-  return {style:"padding:0;background:#E6F1EB", html:`<div class="k" lang="cs"><div class="hd"><b>${esc(p.title)}</b><p>${esc(p.sub)}</p></div><div class="gr" style="grid-template-rows:repeat(${rows},minmax(0,1fr))">${cards}</div></div>`};
+      <img class="mk" alt="${esc(t[passState(it)])}" src="${MARK[passState(it)]}" style="left:${(ic[0]+iw-2.6).toFixed(2)}mm;top:${(ic[1]-.8).toFixed(2)}mm">
+      <div class="t"><h2 style="font-size:${fitPt(name,10,29)}pt">${esc(name)}</h2><ul style="font-size:${Math.min(base,pts[n]).toFixed(1)}pt">${lis[n]}</ul></div></div>`; }).join("");
+  const used = ["in","soon","no"].filter(k=>its.some(it=>passState(it)===k));
+  return {style:"padding:0;background:#E6F1EB", html:`<div class="k" lang="${l}"><div class="hd"><b style="font-size:${fitPt(p.title,25,128)}pt">${esc(p.title)}</b><p style="font-size:${fitPt(p.sub,10.5,190)}pt">${esc(p.sub)}</p><div class="lg">${used.map(k=>`<span><img src="${MARK[k]}">${esc(t[k])}</span>`).join("")}</div></div><div class="gr" style="grid-template-rows:repeat(${rows},minmax(0,1fr))">${cards}</div></div>`};
 }
 
 /* ---------- plakát ---------- */
@@ -414,7 +434,7 @@ function renderEditor(){
     h += `<div class="panel"><h2>Vánoční plakát</h2>
       <div class="row"><label>Jazyk<select id="x-lang">${Object.entries(XMAS).map(([k,v])=>`<option value="${k}" ${p.lang===k?"selected":""}>${v.lang}</option>`).join("")}</select></label>
       <label>Typ listu<select id="f-kind">${Object.entries(KIND).map(([k,v])=>`<option value="${k}" ${p.kind===k?"selected":""}>${v}</option>`).join("")}</select></label></div>
-      <button data-a="xlangs">+ Přidat listy v ostatních jazycích</button>
+      <button data-a="xlangs">+ Přidat listy v ostatních jazycích (přední i zadní)</button>
       <label>Nadpis<input type="text" id="f-title" value="${esc(p.title)}"></label>
       ${F("off","Velká sleva")}${F("offNote","Co znamená velká sleva")}<div class="row">${F("passName","Název na štítku")}${F("passOff","Cena nebo sleva na štítku")}</div>${F("passText","Text na štítku",1)}${F("famTitle","Rodinný štítek (prázdné = skrýt)")}${F("famText","Text rodinného štítku",1)}${F("famNote","Poznámka na rodinném štítku")}
       ${F("ftTitle","Věta dole")}${F("ftText","Text dole",1)}${F("url","Adresa u QR")}
@@ -424,12 +444,15 @@ function renderEditor(){
       `</div><select id="add-app" aria-label="Přidat appku"><option value="">Přidat appku…</option>${Object.values(APPS).filter(a=>a.icon&&!p.apps.some(x=>x.slug===a.slug)).map(a=>`<option value="${a.slug}">${esc(a.name)}</option>`).join("")}</select></div>`;
   } else if(p && p.kind==="xback"){
     h += `<div class="panel"><h2>Zadní strana vánočního plakátu</h2>
+      <label>Jazyk<select id="x-lang">${Object.entries(XMAS).map(([k,v])=>`<option value="${k}" ${(p.lang||"cs")===k?"selected":""}>${v.lang}</option>`).join("")}</select></label>
+      <button data-a="xlangs">+ Přidat listy v ostatních jazycích (přední i zadní)</button>
       <label>Nadpis<input type="text" id="f-title" value="${esc(p.title)}"></label><label>Věta pod ním<input type="text" id="f-sub" value="${esc(p.sub)}"></label></div>
       <div class="panel"><h2>Appky (${p.apps.length})</h2><p class="hint">Na stranu se vejde 27 appek. QR vede na olin.now/go/…, které samo vybere App Store nebo Google Play.</p><div class="apps">` +
-      p.apps.map((it,i)=>{ const a=APPS[it.slug]; return a?`<div class="ap">${a.icon?`<img src="${a.icon}" alt="">`:"<span></span>"}<span class="n">${esc(it.name||a.name)}</span><span><button class="sm" data-a="aup" data-i="${i}" title="Nahoru">↑</button> <button class="sm" data-a="adown" data-i="${i}" title="Dolů">↓</button> <button class="sm" data-a="adel" data-i="${i}" title="Odebrat">✕</button></span>
+      p.apps.map((it,i)=>{ const a=APPS[it.slug]; return a?`<div class="ap">${a.icon?`<img src="${a.icon}" alt="">`:"<span></span>"}<span class="n">${esc(bname(it,p.lang))}</span><span><button class="sm" data-a="aup" data-i="${i}" title="Nahoru">↑</button> <button class="sm" data-a="adown" data-i="${i}" title="Dolů">↓</button> <button class="sm" data-a="adel" data-i="${i}" title="Odebrat">✕</button></span>
         <details class="sel" style="grid-column:2/4;display:block"><summary class="hint" style="cursor:pointer">Upravit název a texty${it.name||it.feat!=null?" ●":""}</summary>
-        <label>Název<input type="text" data-a="aname" data-i="${i}" value="${esc(it.name||"")}" placeholder="${esc(a.name)}"></label>
-        <label>Tři řádky, jedna vlastnost na řádek<textarea data-a="afeat" data-i="${i}" rows="3">${esc(feats(it).join("\n"))}</textarea></label></details></div>`:""; }).join("") +
+        <label>Název<input type="text" data-a="aname" data-i="${i}" value="${esc(it.name||"")}" placeholder="${esc(bname({slug:it.slug},p.lang))}"></label>
+        <label>Značka Passu<select data-a="apass" data-i="${i}">${["in","soon","no"].map(k=>`<option value="${k}" ${passState(it)===k?"selected":""}>${esc(BACK_T.cs[k])}</option>`).join("")}</select></label>
+        <label>Tři řádky, jedna vlastnost na řádek<textarea data-a="afeat" data-i="${i}" rows="3">${esc(feats(it,p.lang).join("\n"))}</textarea></label></details></div>`:""; }).join("") +
       `</div><select id="add-app" aria-label="Přidat appku"><option value="">Přidat appku…</option>${Object.values(APPS).filter(a=>a.icon&&!p.apps.some(x=>x.slug===a.slug)).map(a=>`<option value="${a.slug}">${esc(a.name)}</option>`).join("")}</select></div>`;
   } else if(p){
     h += `<div class="panel"><h2>Obsah listu</h2>
@@ -487,15 +510,20 @@ function renderEditor(){
 let pdfBlob = null, busy = false;
 function renderExport(msg){
   const ex = expand(), canSave = !!window.__dl;
+  const duo = duoLangs(ex), pl = ex[cur]&&ex[cur].page, dl = pl&&duo.includes(pl.lang||"cs") ? pl.lang||"cs" : duo[0];
   document.getElementById("export").innerHTML = `<h2>Export</h2>
     <div class="bar"><button class="pri" data-a="pdf" ${busy?"disabled":""}>Vytvořit PDF (${ex.length} ${ex.length===1?"list":ex.length<5?"listy":"listů"})</button>
     <button data-a="pdf1" ${busy?"disabled":""}>Jen tento list</button>
-    ${S.pages.some(p=>p.kind==="xmas"&&(p.lang||"cs")==="cs")&&S.pages.some(p=>p.kind==="xback")?`<button data-a="pdf2" ${busy?"disabled":""}>Český vánoční plakát oboustranně (2 strany)</button>`:""}
+    ${duo.length?`<button data-a="pdf2" data-l="${dl}" ${busy?"disabled":""}>Vánoční plakát oboustranně: ${XMAS[dl].lang} (2 strany)</button>`:""}
+    ${duo.length>1?`<button data-a="pdf2all" ${busy?"disabled":""}>Vánoční plakát oboustranně: všechny jazyky (${duo.length*2} stran)</button>`:""}
     ${pdfBlob?`<button class="pri" data-a="save">Uložit ${esc(pdfBlob.name)} (${(pdfBlob.blob.size/1048576).toFixed(1)} MB)</button>`:""}</div>
     <div class="msg" id="exmsg">${msg || "A4 na výšku, 300 dpi, barevně. Tisk na matný papír 160–200 g, matná laminace 125 µm. Okraj 10 mm počítá s laminací."}</div>
     ${window.__dlChecked && !canSave ? `<div class="msg err">Ukládání souborů tu není dostupné. Otevři artefakt přímo v claude.ai.</div>`:""}`;
 }
 function setMsg(t,cls){ const m = document.getElementById("exmsg"); if(m){ m.className = "msg "+(cls||""); m.innerHTML = t; } }
+const side = (ex,k,l) => ex.find(e=>e.page.kind===k&&(e.page.lang||"cs")===l);
+const duoLangs = ex => Object.keys(XMAS).filter(l=>side(ex,"xmas",l)&&side(ex,"xback",l));
+const duoPages = (ex,ls) => ls.flatMap(l=>[side(ex,"xmas",l),side(ex,"xback",l)]);
 async function makePdf(list, name){
   if(busy) return; busy = true; pdfBlob = null; renderExport("Připravuji…");
   const off = document.getElementById("offscreen");
@@ -562,6 +590,9 @@ document.addEventListener("change", ev => {
   const t = ev.target, p = curSrc(), i = +t.dataset.i;
   if(t.id==="preset" && t.value){ S = preset(t.value); cur = 0; t.value=""; structure(); }
   else if(t.id==="f-kind"){ p.kind=t.value; if(p.kind==="apps"||p.kind==="xmas"){ p.lang = p.lang||"cs"; p.apps = p.apps||[]; p.layout = p.layout||4; } if(p.kind==="xback") p.apps = p.apps&&p.apps.length ? p.apps : backPage().apps; structure(); }
+  else if(t.dataset.a==="apass"){ p.apps[+t.dataset.i].pass=t.value; commitText(); }
+  else if(t.id==="x-lang"&&p.kind==="xback"){ const o=p.lang||"cs", same=p.apps.map(x=>x.slug).join()===backApps(o).map(x=>x.slug).join(); p.lang=t.value;
+    p.title=BACK_T[p.lang].title; p.sub=BACK_T[p.lang].sub; p.apps.forEach(x=>{ delete x.name; delete x.feat; }); if(same){ const by=Object.fromEntries(p.apps.map(x=>[x.slug,x])); p.apps=backApps(p.lang).map(x=>by[x.slug]); } structure(); }
   else if(t.id==="x-lang"){ p.lang=t.value; for(const k in XMAS[p.lang]) if(k!=="lang") delete p[k]; p.title=XMAS[p.lang].title; structure(); }
   else if(t.id==="f-tag"){ p.tag=t.value||undefined; commitText(); }
   else if(t.id==="f-layout"){ p.layout=+t.value; structure(); }
@@ -592,9 +623,12 @@ document.addEventListener("click", ev => {
   else if(a==="del"){ if(S.pages.length>1){ S.pages.splice(i,1); cur = Math.min(cur, expand().length-1); structure(); } }
   else if(a==="addapps"){ S.pages.push({id:uid(),kind:"apps",title:"Nový list",sub:"",color:"",layout:4,apps:[]}); cur = expand().length-1; structure(); }
   else if(a==="addtext"){ S.pages.push({id:uid(),kind:"text",title:"Nový text",sub:"",color:"",text:"Tvůj text.",}); cur = expand().length-1; structure(); }
-  else if(a==="xlangs"){ const have = S.pages.filter(q=>q.kind==="xmas").map(q=>q.lang||"cs");
-    const add = Object.keys(XMAS).filter(l=>!have.includes(l)).map(l=>({...xmasPage(),lang:l,title:XMAS[l].title,apps:p.apps.map(x=>({...x}))}));
-    S.pages.splice(S.pages.indexOf(p)+1,0,...add); structure(); }
+  else if(a==="xlangs"){ const at = (k,l) => S.pages.findIndex(q=>q.kind===k&&(q.lang||"cs")===l), front = S.pages.find(q=>q.kind==="xmas");   // each language: front, its back right behind
+    let end = Math.max(...S.pages.map((q,n)=>q.kind==="xmas"||q.kind==="xback"?n:-1));
+    for(const l of Object.keys(XMAS)){ const b = at("xback",l); let f = at("xmas",l);
+      if(f<0){ f = b<0 ? ++end : (end++,b); S.pages.splice(f,0,{...xmasPage(),lang:l,title:XMAS[l].title,...(front?{apps:front.apps.map(x=>({...x}))}:{})}); }
+      if(b<0){ S.pages.splice(f+1,0,backPage(l)); end++; } }
+    cur = Math.max(0,expand().findIndex(e=>S.pages[e.src]===p)); structure(); }
   else if(a==="addxmas"){ S.pages.push(xmasPage()); cur = expand().length-1; structure(); }
   else if(a==="addback"){ S.pages.push(backPage()); cur = expand().length-1; structure(); }
   else if(a==="pick"){ p.apps[i].shot=+b.dataset.k; save(); renderEditor(); renderPreview(); }
@@ -602,7 +636,8 @@ document.addEventListener("click", ev => {
   else if(a==="adel"){ p.apps.splice(i,1); structure(); }
   else if(a==="pdf"){ makePdf(ex, "plakaty-ananas-bananas.pdf"); }
   else if(a==="pdf1"){ makePdf([ex[cur]], `plakat-${cur+1}.pdf`); }
-  else if(a==="pdf2"){ makePdf([ex.find(e=>e.page.kind==="xmas"&&(e.page.lang||"cs")==="cs"), ex.find(e=>e.page.kind==="xback")], "vanocni-plakat-cs-oboustranny.pdf"); }
+  else if(a==="pdf2"){ makePdf(duoPages(ex,[b.dataset.l]), `vanocni-plakat-${b.dataset.l}-oboustranny.pdf`); }
+  else if(a==="pdf2all"){ makePdf(duoPages(ex,duoLangs(ex)), "vanocni-plakat-vsechny-jazyky.pdf"); }
   else if(a==="save"){ savePdf(); }
 });
 window.addEventListener("resize", fitStage);

@@ -196,9 +196,10 @@ const XMAS = {
   "ja":{lang:"日本語",title:"クリスマスセール",off:"80%オフ",offNote:"全パックを個別に購入した場合との比較",passOff:"2,990円",passText:"発売記念価格\n（2027年1月31日まで）\nすべてのアプリをずっと。",famTitle:"家族みんなで",famText:"1回の購入で、複数の\nスマホで一緒に遊べます。",famNote:"App Storeのみ",ftTitle:"ツリーの下のアプリを開けよう",ftText:"コードを読み取り、Passを購入するアプリを選んでください。\nApp StoreとGoogle Playで。",passName:"Ol1n Pass",url:"olin.now/pass.ja"}
 };
 const PASS_APPS = ["orbitrontactics","lexify","mirrorbooth","kirian","kaceny","handwrittenstickers","webtoon","storyteller","papanek","behanek"]; // Pass in store (Kirian), in review or with testers, 24 Dec 2026
-const NO_PASS = ["kniha","poetrystream"];   // not in Pass/catalog/apps.json
+const NO_PASS = ["kniha"];   // not in Pass/catalog/apps.json
+const DROPPED = ["poetrystream"];   // left the Pass on 24 Dec 2026, so it leaves the Christmas sheets too
 const GIFTS = ["orbitrontactics","lexify","rajon","mirrorbooth","astro","kirian",
-  "kaceny","handwrittenstickers","metropole","webtoon","mutants","doodlebugs","poetrystream",
+  "kaceny","handwrittenstickers","metropole","webtoon","mutants","doodlebugs",
   "storyteller","restyler","papanek","naproti","behanek","kittens","doggiowars",
   "chess4princesses","puff","hajanek","kniha","chemomat","fotballsimulator","swypekids"]; // back row first
 const XMAX = 28;
@@ -227,7 +228,9 @@ function addXmas(){ if(!S.xmas26){ S.pages.unshift(xmasPage()); S.xmas26 = 2; }
       if(have.join()===PASS_APPS.join()) p.apps = GIFTS.map(s=>ap(s));
       else GIFTS.forEach(s=>{ if(!PASS_APPS.includes(s) && !have.includes(s)) p.apps.push(ap(s)); }); } }
   if(S.xmas26===2){ S.xmas26 = 3;             // back sheet goes right behind the Czech tree
-    const i = S.pages.findIndex(p=>p.kind==="xmas"&&(p.lang||"cs")==="cs"); if(!S.pages.some(p=>p.kind==="xback")) S.pages.splice(i+1,0,backPage()); } }
+    const i = S.pages.findIndex(p=>p.kind==="xmas"&&(p.lang||"cs")==="cs"); if(!S.pages.some(p=>p.kind==="xback")) S.pages.splice(i+1,0,backPage()); }
+  if(S.xmas26===3){ S.xmas26 = 4;             // apps that left the Pass leave the tree and the back sheet
+    S.pages.forEach(p=>{ if((p.kind==="xmas"||p.kind==="xback") && Array.isArray(p.apps)) p.apps = p.apps.filter(it=>!DROPPED.includes(it.slug)); }); } }
 let S, cur = 0;
 try{ S = JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ S = null; }
 if(!S || !Array.isArray(S.pages)) S = preset("minimal");

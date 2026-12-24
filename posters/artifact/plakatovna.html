@@ -464,7 +464,8 @@ const XMAS = {
   "pt-BR":{lang:"Português (Brasil)",title:"Promoção de Natal",off:"−80%",offNote:"em relação a comprar todos os pacotes separadamente",passOff:"R$ 99,99",passText:"Preço de lançamento\naté 31/1/2027.\nTodos os apps. Para sempre.",famTitle:"Para toda a família",famText:"Joguem juntos em vários\ncelulares por um só preço.",famNote:"Só na App Store",ftTitle:"Abra os apps embaixo da árvore",ftText:"Escaneie o código e escolha o app para comprar o Pass.\nNa App Store e no Google Play.",passName:"Ol1n Pass",url:"olin.now/pass.pt-BR"},
   "ja":{lang:"日本語",title:"クリスマスセール",off:"80%オフ",offNote:"全パックを個別に購入した場合との比較",passOff:"2,990円",passText:"発売記念価格\n（2027年1月31日まで）\nすべてのアプリをずっと。",famTitle:"家族みんなで",famText:"1回の購入で、複数の\nスマホで一緒に遊べます。",famNote:"App Storeのみ",ftTitle:"ツリーの下のアプリを開けよう",ftText:"コードを読み取り、Passを購入するアプリを選んでください。\nApp StoreとGoogle Playで。",passName:"Ol1n Pass",url:"olin.now/pass.ja"}
 };
-const PASS_APPS = ["orbitrontactics","lexify","mirrorbooth","kirian","kaceny","handwrittenstickers","webtoon","doodlebugs","poetrystream","storyteller","papanek","behanek","puff","swypekids"]; // first version of the sheet, order of Pass/catalog/apps.json
+const PASS_APPS = ["orbitrontactics","lexify","mirrorbooth","kirian","kaceny","handwrittenstickers","webtoon","storyteller","papanek","behanek"]; // Pass in store (Kirian), in review or with testers, 24 Dec 2026
+const NO_PASS = ["kniha","poetrystream"];   // not in Pass/catalog/apps.json
 const GIFTS = ["orbitrontactics","lexify","rajon","mirrorbooth","astro","kirian",
   "kaceny","handwrittenstickers","metropole","webtoon","mutants","doodlebugs","poetrystream",
   "storyteller","restyler","papanek","naproti","behanek","kittens","doggiowars",
@@ -475,7 +476,7 @@ const bt = p => BACK_T[p&&p.lang] || BACK_T.cs;
 const bname = (it,l) => it.name || (BACK_T[l]||BACK_T.cs).names[it.slug] || APPS[it.slug].name;
 function backApps(l){ const n = s => bname({slug:s},l); return GIFTS.filter(s=>APPS[s]&&BACK[s]).sort((a,b)=>n(a).localeCompare(n(b),l)).map(s=>ap(s)); }
 function backPage(l="cs"){ return {id:uid(),kind:"xback",lang:l,title:BACK_T[l].title,sub:BACK_T[l].sub,color:"",layout:4,apps:backApps(l)}; }
-const passState = it => it.pass || (it.slug==="kniha" ? "no" : PASS_APPS.includes(it.slug) ? "in" : "soon");   // Pass/catalog/apps.json: first wave, "Pass planned", not an app
+const passState = it => it.pass || (NO_PASS.includes(it.slug) ? "no" : PASS_APPS.includes(it.slug) ? "in" : "soon");   // in Pass, coming to Pass, outside Pass
 const xt = (p,k) => p[k] ?? (XMAS[p.lang]||XMAS.cs)[k];
 function storePage(){return {id:uid(),kind:"apps",title:"Teď v obchodech",sub:"Nainstaluj hned — App Store i Google Play",color:"",layout:6,apps:["swypekids","lexify","mirrorbooth","kirian","puff","storyteller"].filter(s=>APPS[s]).map(s=>ap(s))}}
 function catPage(c){return {id:uid(),kind:"apps",title:D.cats[c],sub:"Naskenuj a vyzkoušej",color:CAT_COL[c]||"",layout:4,apps:D.apps.filter(a=>a.cat===c).map(a=>ap(a.slug))}}
